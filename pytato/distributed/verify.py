@@ -388,7 +388,6 @@ def verify_distributed_partition(mpi_communicator: mpi4py.MPI.Comm,
 
         from pytools.graph import CycleError, compute_topological_order
 
-        from pytato.distributed.verify import PartitionInducedCycleError
         try:
             compute_topological_order(pid_to_needed_pids)
         except CycleError as err:

@@ -78,13 +78,13 @@ extend-ignore = [
   "multiple-spaces-after-comma",
   "tab-after-comma",
   "no-space-after-block-comment",
-  "invalid-function-name",
+  "non-lowercase-function-name",
   "module-import-not-at-top-of-file",
-  "camelcase-imported-as-constant",
-  "camelcase-imported-as-acronym",
+  "camel-case-imported-as-constant",
+  "camel-case-imported-as-acronym",
   "C90",
   "non-empty-init-module",
-  "pytest-parameter-with-default-argument",
+  "pytest-parameter-with-default-value",
 
   # numpy random generators---disable for now
   "numpy-legacy-random",
@@ -102,8 +102,8 @@ allowed-confusables = [
 "test/test_linalg.py" = ["non-lowercase-variable-in-function"]
 "doc/*.py" = ["missing-required-import"]
 "examples/*.py" = ["missing-required-import"]
-"test/*.py" = ["exec-builtin"]
-"doc/conf.py" = ["exec-builtin"]
+"test/*.py" = ["exec"]
+"doc/conf.py" = ["exec"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["pytools", "pymbolic", "loopy", "pyopencl"]

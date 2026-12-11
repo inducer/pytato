@@ -2898,7 +2898,7 @@ def ones(shape: ConvertibleToShape, dtype: Any = float,
 
 # {{{ eye
 
-def eye(N: int, M: int | None = None, k: int = 0,  # ruff:ignore[invalid-argument-name]
+def eye(N: int, M: int | None = None, k: int = 0,  # ruff:ignore[non-lowercase-parameter-name]
         dtype: Any = np.float64) -> Array:
     """
     Returns a 2D-array with ones on the *k*-th diagonal
