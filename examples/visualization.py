@@ -27,7 +27,7 @@ def main():
 
     dot_code = pt.get_dot_graph(result)
 
-    with open(GRAPH_DOT, "w") as outf:
+    with open(GRAPH_DOT, "w", encoding="utf-8") as outf:
         outf.write(dot_code)
     logger.info("wrote '%s'", GRAPH_DOT)
 
