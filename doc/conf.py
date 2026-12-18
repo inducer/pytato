@@ -10,7 +10,7 @@ copyright = "2020, Pytato Contributors"
 author = "Pytato Contributors"
 
 ver_dic = {}
-with open("../pytato/version.py") as vfile:
+with open("../pytato/version.py", encoding="utf-8") as vfile:
     exec(compile(vfile.read(), "../pytato/version.py", "exec"), ver_dic)
 
 version = ".".join(str(x) for x in ver_dic["VERSION"])
