@@ -546,9 +546,13 @@ class NodeCountMapper(CachedWalkMapper[[]]):
 
     @override
     def clone_for_callee(self, function: FunctionDefinition) -> Self:
-        return type(self)(
+        callee = type(self)(
             count_duplicates=self.count_duplicates,
             _visited_functions=self._visited_functions)
+        # Each function has its own array namespace, but contributes to the
+        # same totals as its caller.
+        callee.expr_type_counts = self.expr_type_counts
+        return callee
 
     @override
     def post_visit(self, expr: ArrayOrNames | FunctionDefinition) -> None:
@@ -562,7 +566,7 @@ def get_node_type_counts(
         ) -> dict[type[Any], int]:
     """
     Returns a dictionary mapping node types to node count for that type
-    in DAG *outputs*.
+    in DAG *outputs*, including the bodies of called functions.
 
     Instances of `DictOfNamedArrays` are excluded from counting.
     """
@@ -578,8 +582,8 @@ def get_num_nodes(
         count_duplicates: bool | None = None
         ) -> int:
     """
-    Returns the number of nodes in DAG *outputs*.
-    Instances of `DictOfNamedArrays` are excluded from counting.
+    Returns the number of nodes in DAG *outputs*, including the bodies of
+    called functions. Instances of `DictOfNamedArrays` are excluded from counting.
     """
     if count_duplicates is None:
         from warnings import warn
