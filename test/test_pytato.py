@@ -701,6 +701,44 @@ def test_small_dag_count():
     assert counts[pt.array.IndexLambda] == 1   # single operation
 
 
+def test_nested_function_node_count():
+    from pytato.analysis import get_node_type_counts, get_num_nodes
+    from pytato.function import Call, FunctionDefinition, NamedCallResult
+
+    def square(a):
+        return a*a
+
+    def outer(a):
+        return pt.trace_call(square, a) + 1
+
+    x = pt.make_placeholder("x", (10,), np.float64)
+    dag = pt.trace_call(outer, x)
+    # Each function has a local placeholder and an operation of its own.
+    assert get_node_type_counts(dag) == {
+        pt.Placeholder: 3, pt.IndexLambda: 2,
+        FunctionDefinition: 2, Call: 2, NamedCallResult: 2,
+    }
+    assert get_num_nodes(dag, count_duplicates=False) == 11
+
+
+@pytest.mark.parametrize(("count_duplicates", "nfunctions"), [(False, 1), (True, 2)])
+def test_equal_function_node_count(count_duplicates, nfunctions):
+    from pytato.analysis import get_node_type_counts, get_num_nodes
+    from pytato.function import FunctionDefinition
+
+    def square(a):
+        return a*a
+
+    x = pt.make_placeholder("x", (10,), np.float64)
+    y = pt.make_placeholder("y", (10,), np.float64)
+    dag = pt.trace_call(square, x) + pt.trace_call(square, y)
+    counts = get_node_type_counts(dag, count_duplicates=count_duplicates)
+    assert counts[FunctionDefinition] == nfunctions
+    assert counts[pt.Placeholder] == 2 + nfunctions
+    assert counts[pt.IndexLambda] == 1 + nfunctions
+    assert get_num_nodes(dag, count_duplicates=count_duplicates) == 7 + 3*nfunctions
+
+
 def test_large_dag_count():
     from testlib import make_large_dag
 
