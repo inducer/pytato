@@ -9346,8 +9346,8 @@
             {
                 "code": "reportCallIssue",
                 "range": {
-                    "startColumn": 13,
-                    "endColumn": 47,
+                    "startColumn": 8,
+                    "endColumn": 42,
                     "lineCount": 1
                 }
             },
