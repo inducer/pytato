@@ -2987,14 +2987,18 @@ def arange(*args: Any, **kwargs: Any) -> Array:
 
     if inf.start is None:
         inf.start = 0
-    if inf.step is None:
-        inf.step = 1
     from numbers import Number
     if not isinstance(inf.start, Number):
         raise NotImplementedError("non-numerical start")
     if not isinstance(inf.stop, Number):
         raise NotImplementedError("non-numerical stop")
-    if not isinstance(inf.step, Number):
+    if inf.step is None:
+        if np.iscomplexobj(inf.start) or np.iscomplexobj(inf.stop):
+            raise ValueError(
+                "arange: step must be specified when start or stop is complex; "
+                "use numpy.linspace to generate evenly spaced complex values.")
+        inf.step = 1
+    elif not isinstance(inf.step, Number):
         raise TypeError("non-numerical step")
     if inf.dtype is None:
         inf.dtype = np.array([inf.start, inf.stop, inf.step]).dtype

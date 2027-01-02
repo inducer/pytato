@@ -1207,14 +1207,11 @@ def test_arange(ctx_factory: cl.CtxFactory):
 
     # {{{ Complex
 
-    # generates '[]':
-    np_res = np.arange(5j, dtype=np.complex128)
-    pt_res_sym = pt.arange(5j, dtype=np.complex128)
-
-    _, (pt_res,) = pt.generate_loopy(pt_res_sym)(cq)
-    print(np_res, pt_res)
-
-    assert np.array_equal(pt_res, np_res)
+    # step must be specified when start or stop is complex
+    with pytest.raises(ValueError, match="step must be specified"):
+        np.arange(5j, dtype=np.complex128)
+    with pytest.raises(ValueError, match="step must be specified"):
+        pt.arange(5j, dtype=np.complex128)
 
     # generates '[0.+0.j ... 4.+0.j]':
     np_res = np.arange(5, dtype=np.complex128)
